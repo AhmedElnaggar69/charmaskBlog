@@ -1,10 +1,17 @@
-from fastapi import FastAPI
+from fastapi import FastAPI , Depends ,HTTPException,status
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy.orm import Session
+
+from typing import List
 from pydantic import BaseModel
 
+
+import models as models 
+import schema as schema
+from database import base , engine , get_db
+from routes import blog
 app = FastAPI()
 
-# Lets the React dev server (port 5173) talk to this server (port 8000)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173"],
@@ -12,21 +19,5 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-fruits = ["banana", "mango"]  # fake database
 
-
-class Fruit(BaseModel):
-    name: str
-
-
-@app.get("/fruits")
-def get_fruits():
-    return fruits
-
-
-@app.post("/fruits")
-def add_fruit(fruit: Fruit):
-    fruits.append(fruit.name)
-    return fruits
-
-# Run with:  uvicorn main:app --reload
+app.include_router(blog.router) 
