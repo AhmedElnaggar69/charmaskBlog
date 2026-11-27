@@ -58,3 +58,14 @@ def deleteBlog(id:int , db:Session = Depends(get_db)):
         raise HTTPException(status_code=404 , detail="could not find blog")
     blog_query.delete(synchronize_session=False)
     db.commit()
+    
+@router.get("/getBlog/{slug}", response_model=schema.blogResponse)
+def get_blog(slug: str, db: Session = Depends(get_db)):
+    blog = (
+        db.query(models.blog)
+        .filter(models.blog.slug == slug)
+        .first()
+    )
+    if blog is None:
+        raise HTTPException(status_code=404, detail="blog not found")
+    return blog
