@@ -60,4 +60,7 @@ pnpm-debug.log*
 Thumbs.db
 Desktop.ini
 
- 
+.env
+__pycache__/
+*.db
+venv/

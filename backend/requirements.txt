@@ -8,3 +8,9 @@ passlib[bcrypt]
 PyJWT
 python-decouple
 python-multipart
+
+pydantic>=2
+pydantic-settings
+PyJWT
+pwdlib[argon2]
+sqlalchemy>=2.0

@@ -4,16 +4,19 @@ from pydantic import BaseModel
 
 
 import models as models 
+import oauth2
 import schema as schema
 from database import base , engine , get_db
 
 models.base.metadata.create_all(bind=engine)
 router = APIRouter()
 
-@router.post("/createBlog" , response_model=schema.blogResponse)
+admin_only = [Depends(oauth2.get_current_admin)]
+
+@router.post("/createBlog" , response_model=schema.blogResponse, status_code=status.HTTP_201_CREATED, dependencies=admin_only)
 def createBlog(blog:schema.blogCreate , db:Session = Depends(get_db)):
-    new_blog = models.blog(**blog.dict())
-    
+    #new_blog = models.blog(**blog.dict())
+    new_blog = models.blog(**blog.model_dump())
     try:
         db.add(new_blog)
         db.commit()
@@ -31,7 +34,7 @@ def getall(db:Session = Depends(get_db)):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND , detail=f"could not find any blogs")
     return blogs
 
-@router.put("/editBlog/{id}" , response_model=schema.blogResponse)
+@router.put("/editBlog/{id}" , response_model=schema.blogResponse , dependencies=admin_only)
 def editBlog(new_blog:schema.blogUpdate , id:int , db:Session = Depends(get_db)):
     blog = db.query(models.blog).filter(id==models.blog.Id).first()
     if blog is None:
@@ -47,7 +50,7 @@ def editBlog(new_blog:schema.blogUpdate , id:int , db:Session = Depends(get_db))
     return blog
 
 
-@router.delete('/deleteBlog/{id}', status_code=status.HTTP_204_NO_CONTENT)
+@router.delete('/deleteBlog/{id}', status_code=status.HTTP_204_NO_CONTENT , dependencies=admin_only)
 def deleteBlog(id:int , db:Session = Depends(get_db)):
     blog_query = db.query(models.blog).filter(id==models.blog.Id)
     blog = blog_query.first()

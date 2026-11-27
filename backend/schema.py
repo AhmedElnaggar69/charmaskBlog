@@ -25,3 +25,7 @@ class blogResponse(blogBase):
     updated_at: Optional[datetime] = None
     # lets Pydantic read directly from SQLAlchemy objects
     model_config = ConfigDict(from_attributes=True)
+    
+class Token(BaseModel):
+    access_token: str
+    token_type: str

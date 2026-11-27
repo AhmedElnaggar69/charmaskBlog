@@ -9,7 +9,9 @@ from pydantic import BaseModel
 import models as models 
 import schema as schema
 from database import base , engine , get_db
-from routes import blog
+from routes import blog ,auth 
+
+models.base.metadata.create_all(bind=engine)
 app = FastAPI()
 
 app.add_middleware(
@@ -21,3 +23,4 @@ app.add_middleware(
 
 
 app.include_router(blog.router) 
+app.include_router(auth.router) 
