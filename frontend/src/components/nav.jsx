@@ -24,9 +24,6 @@ export default function NavC() {
         ))}
       </ul>
 
-      <button className="nav-sound" onClick={() => setSound(!sound)}>
-        SOUND: {sound ? 'ON' : 'OFF'}
-      </button>
     </nav>
   )
 }

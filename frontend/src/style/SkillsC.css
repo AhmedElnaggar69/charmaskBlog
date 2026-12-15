@@ -84,3 +84,18 @@
   font-size: 24px;
   text-shadow: 0 0 6px rgba(77, 255, 92, 0.6);
 }
+.chip-lvl { font-size: .7em; opacity: .7; letter-spacing: .1em; }
+
+/* "learning" skills look unfinished: dashed and dimmer */
+.skill-chip.chip-learning {
+  border-style: dashed;
+  opacity: .65;
+}
+
+.skills-legend {
+  position: relative;
+  z-index: 2;
+  margin: 32px 0 0;
+  font-size: 20px;
+  color: var(--cream);
+}

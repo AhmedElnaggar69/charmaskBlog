@@ -1,4 +1,5 @@
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import NavC from './components/nav.jsx'
 import MainC from './components/main.jsx'
 import LearningC from './components/learning.jsx'
@@ -12,6 +13,17 @@ import BlogsC from './components/blogs.jsx'
 import { getToken } from './api.js'
 import BlogPageC from './components/blogpage.jsx'
 function Home() {
+    const { hash } = useLocation() // "/#blogs" -> "#blogs"
+
+    useEffect(() => {
+    if (!hash) return
+    const t = setTimeout(() => {
+      // no `behavior` given -> follows your CSS: smooth, or instant for reduced-motion users
+      document.getElementById(hash.slice(1))?.scrollIntoView()
+    }, 250)
+    return () => clearTimeout(t)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   return (
     <>
       <NavC />
