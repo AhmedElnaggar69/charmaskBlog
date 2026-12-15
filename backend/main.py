@@ -4,11 +4,12 @@ from config import settings
 from routes import blog ,auth 
 import os
 app = FastAPI()
-origins = os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
+origins = [o.strip().rstrip("/") for o in settings.cors_origins.split(",") if o.strip()]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins= origins,
+    allow_origin_regex=r"https://charmask-blog-dst7-[a-z0-9]+-ahmedelnaggar69\.vercel\.app",
+ 
     allow_methods=["*"],
     allow_headers=["*"],
 )
