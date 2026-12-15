@@ -1,22 +1,14 @@
-from fastapi import FastAPI , Depends ,HTTPException,status
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy.orm import Session
-
-from typing import List
-from pydantic import BaseModel
-
-
-import models as models 
-import schema as schema
-from database import base , engine , get_db
+from config import settings
 from routes import blog ,auth 
 
-models.base.metadata.create_all(bind=engine)
 app = FastAPI()
+origins = [o.strip() for o in settings.cors_origins.split(",") if o.strip()]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins= origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )

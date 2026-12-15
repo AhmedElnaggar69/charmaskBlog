@@ -8,7 +8,6 @@ import oauth2
 import schema as schema
 from database import base , engine , get_db
 
-models.base.metadata.create_all(bind=engine)
 router = APIRouter()
 
 admin_only = [Depends(oauth2.get_current_admin)]
