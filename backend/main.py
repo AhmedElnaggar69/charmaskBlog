@@ -2,9 +2,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from config import settings
 from routes import blog ,auth 
-
+import os
 app = FastAPI()
-origins = [o.strip() for o in settings.cors_origins.split(",") if o.strip()]
+origins = os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
 
 app.add_middleware(
     CORSMiddleware,
