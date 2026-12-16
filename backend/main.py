@@ -12,7 +12,7 @@ origins = [
 app.add_middleware(
     CORSMiddleware,
     allow_origin_regex=r"https://charmask-blog-dst7-[a-z0-9]+-ahmedelnaggar69\.vercel\.app",
- 
+    allow_origins=origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
